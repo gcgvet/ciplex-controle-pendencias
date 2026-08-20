@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ciplex — Controle de Pendências
 // @namespace    https://github.com/gcgvet
-// @version      2.0.0
+// @version      2.0.1
 // @description  Avaliação estruturada de consultas integrada ao relatório do Ciplex
 // @author       gcgvet
 // @match        https://ciplexsistemas.com/sistema/*
@@ -188,7 +188,7 @@
       #${ROOT_ID} .carregando{opacity:.6;pointer-events:none}
       #${ROOT_ID} .modal-fundo{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:center;
         justify-content:center;padding:18px}
-      #${ROOT_ID} .modal{width:min(900px,100%);max-height:94vh;overflow:auto;background:var(--fundo);border-radius:12px;
+      #${ROOT_ID} .cpx-modal-painel{display:block;position:relative;width:min(900px,100%);max-height:94vh;overflow:auto;background:var(--fundo);border-radius:12px;
         box-shadow:0 18px 60px #0006}
       #${ROOT_ID} .modal-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px;
         border-bottom:1px solid var(--borda);background:#fff;border-radius:12px 12px 0 0}
@@ -340,7 +340,7 @@
     const modal = document.createElement("div");
     modal.id = MODAL_ID;
     modal.className = "modal-fundo";
-    modal.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cpx-modal-titulo">
+    modal.innerHTML = `<div class="cpx-modal-painel" role="dialog" aria-modal="true" aria-labelledby="cpx-modal-titulo">
       <div class="modal-topo"><div><h2 id="cpx-modal-titulo">Avaliação da consulta</h2>
         <p class="sub">${escaparHtml(item.animal)} — ${escaparHtml(item.cliente)} — ${escaparHtml(item.data)}</p></div>
         <button class="neutro" data-acao="cancelar-avaliacao">Fechar</button></div>
